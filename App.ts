@@ -6,7 +6,7 @@
     import { fileURLToPath } from 'url';
     // @ts-ignore 
     import dbs from './model/Database.js'
-
+     
     class App { 
 
     private port: number;        
@@ -30,7 +30,7 @@
 
     private listen(): void {
 
-     this.app.listen(this.port,  () => {
+     this.app.listen(this.port,"0.0.0.0",  () => {
         console.log(`app is running on port ${this.port}`);
     });
     }
@@ -38,10 +38,10 @@
         this.app.use(express.json());
         this.app.use(cors());
         this.app.use(this.routes.getRouter());
-        this.app.use('/',express.static(path.join(this.__dirname, 'view/frontend/dist')));
-        this.app.get('/{*any}', (req: Request, res: Response) => {
-            res.sendFile(path.join(this.__dirname, 'view/frontend/dist', 'index.html'));
-        })
+	 //       this.app.use('/',express.static(path.join(this.__dirname, 'view/frontend/dist')));
+        //this.app.get('/{*any}', (req: Request, res: Response) => {
+          //  res.sendFile(path.join(this.__dirname, 'view/frontend/dist', 'index.html'));
+        //})
     }
     }
 

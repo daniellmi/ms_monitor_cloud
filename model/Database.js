@@ -1,8 +1,12 @@
+import util from 'util'
+import child from 'child_process'
+const exec = util.promisify(child.exec);
+
 //@ts-nocheck
 import OpenGauss from 'node-opengauss';
 
 const config = {
-    host: '192.168.57.3',
+    host: '192.168.0.126',
     port: 26000,
     username: 'daniel',
     database: 'cattle',
@@ -16,6 +20,12 @@ class Database extends OpenGauss {
      }
 
     async connect_database() {
+	const {stdout} = await exec('gs_om -t status');
+
+	if(stdout.includes('Unavailable')) {
+	console.log("restarting opengauss");
+	await exec('gs_om -t start');
+}
         await this.connect(config);
     }
 
@@ -42,7 +52,7 @@ class Database extends OpenGauss {
     }
 
     queryAll(callback) {
-        this.query(`SELECT * FROM cows`, result => {
+        this.query(`SELECT * FROM cows ORDER BY cod_cow`, result => {
             callback(result);
         })
     }
