@@ -26,6 +26,7 @@
     this.listen();
     this.routes.receiveData();
     this.routes.sendData();
+    this.routes.farmerLogin();
     }
 
     private listen(): void {

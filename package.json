@@ -4,7 +4,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "start": "tsx App.ts"
+    "start": "tsx src/App.ts"
   },
   "keywords": [],
   "author": "",
